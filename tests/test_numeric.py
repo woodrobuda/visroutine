@@ -8,7 +8,7 @@ import struct
 import numpy as np
 import pytest
 
-from khoros_cleanroom import ipostscr, kautocolor, kgdbm_dump, kmsquish
+from visroutine import ipostscr, kautocolor, kgdbm_dump, kmsquish
 
 
 def test_kmsquish_methods():

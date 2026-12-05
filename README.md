@@ -1,9 +1,9 @@
 <!-- Copyright 2026 Roy Woods. SPDX-License-Identifier: Apache-2.0. Track: public (clean-room, from manuals) -->
-# khoros-cleanroom
+# visroutine
 
 Python re-implementations of a set of Khoros 2.x utilities, written **only from public documentation** (clean-room). No Khoros source code was used, so the code can be released under the Apache License 2.0. See [CLEANROOM_PROVENANCE.md](CLEANROOM_PROVENANCE.md) for every document used and the procedure followed.
 
-Not affiliated with Khoral Research, Inc. See [NOTICE](NOTICE).
+Not affiliated with or endorsed by Khoros, Khoral Research, Inc., the University of New Mexico, or Lawrence Berkeley National Laboratory (LBL). See [NOTICE](NOTICE).
 
 ## Tools
 
@@ -26,12 +26,12 @@ Not affiliated with Khoral Research, Inc. See [NOTICE](NOTICE).
 
 ```bash
 python -m pip install .            # or: pip install '.[test,images]'
-khoros-cleanroom kmsquish -i map.csv -o out.csv -method rms
-kcr-ipostscr -i image.npy -o image.eps -w 3
-kcr-mkproto -s legacy.c
+visroutine kmsquish -i map.csv -o out.csv -method rms
+vr-ipostscr -i image.npy -o image.eps -w 3
+vr-mkproto -s legacy.c
 ```
 
-Each tool is available as `khoros-cleanroom <tool>` and as `kcr-<tool>` (prefixed so it cannot shadow other programs).
+Each tool is available as `visroutine <tool>` and as `vr-<tool>` (prefixed so it cannot shadow other programs).
 
 ## Tests
 
@@ -45,6 +45,10 @@ pytest
 ## Contributing
 
 Contributions must follow the same clean-room rule: do not read or copy Khoros source code or files from the Khoros distributions. Cite the public document a change is based on in the module header and in the tool's spec.
+
+## Dependencies
+
+Runtime: [numpy](https://pypi.org/project/numpy/) (BSD-3-Clause and other OSI terms listed in NOTICE). Optional: [Pillow](https://pypi.org/project/Pillow/) (MIT-CMU) for non-`.npy` image input, and GNU gdbm (GPL-3.0) via Python's `dbm.gnu` for the `kgdbm_dump` command. Tests use [pytest](https://pypi.org/project/pytest/) (MIT).
 
 ## License
 

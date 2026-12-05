@@ -37,6 +37,6 @@ def test_no_reference_to_private_track():
 
 
 def test_every_module_cites_sources():
-    for p in (ROOT / "src" / "khoros_cleanroom").glob("*.py"):
+    for p in (ROOT / "src" / "visroutine").glob("*.py"):
         head = "".join(p.read_text().splitlines(True)[:12])
         assert "# Sources:" in head, p.name

@@ -1,12 +1,25 @@
-khoros-cleanroom
+visroutine
 Copyright 2026 Roy Woods
 Track: public (clean-room, from manuals)
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 It is an independent, clean-room re-implementation written only from publicly
-published descriptions of the Khoros 2.x system and from public standards
-(see CLEANROOM_PROVENANCE.md). It contains no code from, and is not affiliated
-with or endorsed by, Khoral Research, Inc. or the University of New Mexico.
-"Khoros" is used only to identify the historical tools being re-implemented;
-it may be a trademark of its respective owner(s).
+published descriptions of the historical Khoros 2.x system and from public
+standards (see CLEANROOM_PROVENANCE.md). It contains no code from, and is not
+affiliated with or endorsed by, Khoros, Khoral Research, Inc., the University
+of New Mexico, Lawrence Berkeley National Laboratory (LBL), or any other
+rights holder of the historical Khoros software. "Khoros" is used only to
+identify the historical tools being re-implemented; it may be a trademark of
+its respective owner(s).
+
+Third-party dependencies are not bundled in this source tree; they are
+installed separately and are themselves open-source:
+
+  numpy (required)     BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+  Pillow (optional)    MIT-CMU
+  GNU gdbm (optional)  GPL-3.0, used only by the kgdbm_dump command through
+                       Python's stdlib dbm.gnu module when that library is
+                       present on the system
+  pytest (tests)       MIT
+  setuptools (build)   MIT

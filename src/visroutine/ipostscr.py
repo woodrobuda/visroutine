@@ -71,7 +71,7 @@ def write_postscript(
     header = "%!PS-Adobe-3.0 EPSF-3.0" if eps else "%!PS-Adobe-3.0"
     w = fp.write
     w(header + "\n")
-    w("%%Creator: khoros-cleanroom ipostscr\n")
+    w("%%Creator: visroutine ipostscr\n")
     w(f"%%Title: {title.replace(chr(10), ' ')}\n")
     w("%%BoundingBox: {} {} {} {}\n".format(*bbox))
     w("%%Pages: 1\n%%EndComments\n%%Page: 1 1\n")

@@ -6,8 +6,8 @@ import sys
 
 import pytest
 
-from khoros_cleanroom import cli, kcat, kdiffobj, kfindobj, kgeneric, kgenman, kgentbindex, kgenwhatis, kgrepobj
-from khoros_cleanroom.mkproto import find_prototypes
+from visroutine import cli, kcat, kdiffobj, kfindobj, kgeneric, kgenman, kgentbindex, kgenwhatis, kgrepobj
+from visroutine.mkproto import find_prototypes
 
 
 def test_mkproto_ansi_kr_static():

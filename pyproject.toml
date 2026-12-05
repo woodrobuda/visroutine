@@ -6,7 +6,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "khoros-cleanroom"
+name = "visroutine"
 version = "0.1.0"
 description = "Clean-room Python re-implementations of selected Khoros 2.x utilities, written from public documentation only"
 readme = "README.md"
@@ -27,20 +27,20 @@ images = ["Pillow>=10"]
 test = ["pytest>=7"]
 
 [project.scripts]
-khoros-cleanroom = "khoros_cleanroom.cli:main"
-kcr-kmsquish = "khoros_cleanroom.kmsquish:main"
-kcr-ipostscr = "khoros_cleanroom.ipostscr:main"
-kcr-mkproto = "khoros_cleanroom.mkproto:main"
-kcr-kgdbm-dump = "khoros_cleanroom.kgdbm_dump:main"
-kcr-kautocolor = "khoros_cleanroom.kautocolor:main"
-kcr-kcat = "khoros_cleanroom.kcat:main"
-kcr-kgeneric = "khoros_cleanroom.kgeneric:main"
-kcr-kgenwhatis = "khoros_cleanroom.kgenwhatis:main"
-kcr-kgenman = "khoros_cleanroom.kgenman:main"
-kcr-kfindobj = "khoros_cleanroom.kfindobj:main"
-kcr-kgrepobj = "khoros_cleanroom.kgrepobj:main"
-kcr-kdiffobj = "khoros_cleanroom.kdiffobj:main"
-kcr-kgentbindex = "khoros_cleanroom.kgentbindex:main"
+visroutine = "visroutine.cli:main"
+vr-kmsquish = "visroutine.kmsquish:main"
+vr-ipostscr = "visroutine.ipostscr:main"
+vr-mkproto = "visroutine.mkproto:main"
+vr-kgdbm-dump = "visroutine.kgdbm_dump:main"
+vr-kautocolor = "visroutine.kautocolor:main"
+vr-kcat = "visroutine.kcat:main"
+vr-kgeneric = "visroutine.kgeneric:main"
+vr-kgenwhatis = "visroutine.kgenwhatis:main"
+vr-kgenman = "visroutine.kgenman:main"
+vr-kfindobj = "visroutine.kfindobj:main"
+vr-kgrepobj = "visroutine.kgrepobj:main"
+vr-kdiffobj = "visroutine.kdiffobj:main"
+vr-kgentbindex = "visroutine.kgentbindex:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
