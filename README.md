@@ -1,0 +1,51 @@
+<!-- Copyright 2026 Roy Woods. SPDX-License-Identifier: Apache-2.0. Track: public (clean-room, from manuals) -->
+# khoros-cleanroom
+
+Python re-implementations of a set of Khoros 2.x utilities, written **only from public documentation** (clean-room). No Khoros source code was used, so the code can be released under the Apache License 2.0. See [CLEANROOM_PROVENANCE.md](CLEANROOM_PROVENANCE.md) for every document used and the procedure followed.
+
+Not affiliated with Khoral Research, Inc. See [NOTICE](NOTICE).
+
+## Tools
+
+| Tool | What it does | Fidelity |
+|---|---|---|
+| kmsquish | Collapses a multi-column map to one column (mean, RMS or max) | close |
+| ipostscr | Writes a gray or RGB image as EPS or a PostScript page | close |
+| mkproto | Prints ANSI prototypes for C function definitions, including old-style ones | close |
+| kgenwhatis | Builds a whatis index from man pages | close |
+| kgdbm_dump | Lists the keys and attribute records of a 2.x GDBM data file | partial |
+| kautocolor | Colours data with an automatic colour map | rough |
+| kcat | Steps through a sequence of files | rough |
+| kgeneric | Runs any program from a command template | rough |
+| kgenman | Generates a section-1 man page from object metadata (TOML) | rough |
+| kfindobj, kgrepobj, kdiffobj, kgentbindex | Find, search, compare and index software objects in a toolbox tree | rough |
+
+"Rough" means the purpose comes from the documents but the details are inferred; each spec in `docs/cleanroom/` marks inferred behaviour as INFERRED. kdbmcat, ktbupdb, dbcnvrt, ksync and uisupdate are not included because their file formats are not publicly documented (see `docs/cleanroom/not-cleanly-recreatable.md`).
+
+## Install and run
+
+```bash
+python -m pip install .            # or: pip install '.[test,images]'
+khoros-cleanroom kmsquish -i map.csv -o out.csv -method rms
+kcr-ipostscr -i image.npy -o image.eps -w 3
+kcr-mkproto -s legacy.c
+```
+
+Each tool is available as `khoros-cleanroom <tool>` and as `kcr-<tool>` (prefixed so it cannot shadow other programs).
+
+## Tests
+
+```bash
+pip install '.[test]'
+pytest
+```
+
+`tests/test_cleanroom_guard.py` enforces the clean-room rules: every file must carry the `Track: public (clean-room, from manuals)` header, and nothing may refer to the separate source-derived work.
+
+## Contributing
+
+Contributions must follow the same clean-room rule: do not read or copy Khoros source code or files from the Khoros distributions. Cite the public document a change is based on in the module header and in the tool's spec.
+
+## License
+
+Apache License 2.0. Copyright 2026 Roy Woods.

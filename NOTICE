@@ -1,0 +1,12 @@
+khoros-cleanroom
+Copyright 2026 Roy Woods
+Track: public (clean-room, from manuals)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It is an independent, clean-room re-implementation written only from publicly
+published descriptions of the Khoros 2.x system and from public standards
+(see CLEANROOM_PROVENANCE.md). It contains no code from, and is not affiliated
+with or endorsed by, Khoral Research, Inc. or the University of New Mexico.
+"Khoros" is used only to identify the historical tools being re-implemented;
+it may be a trademark of its respective owner(s).

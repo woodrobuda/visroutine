@@ -1,0 +1,49 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
+# Track: public (clean-room, from manuals)
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khoros-cleanroom"
+version = "0.1.0"
+description = "Clean-room Python re-implementations of selected Khoros 2.x utilities, written from public documentation only"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Roy Woods" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Image Processing",
+  "Topic :: Software Development :: Build Tools",
+]
+
+[project.optional-dependencies]
+images = ["Pillow>=10"]
+test = ["pytest>=7"]
+
+[project.scripts]
+khoros-cleanroom = "khoros_cleanroom.cli:main"
+kcr-kmsquish = "khoros_cleanroom.kmsquish:main"
+kcr-ipostscr = "khoros_cleanroom.ipostscr:main"
+kcr-mkproto = "khoros_cleanroom.mkproto:main"
+kcr-kgdbm-dump = "khoros_cleanroom.kgdbm_dump:main"
+kcr-kautocolor = "khoros_cleanroom.kautocolor:main"
+kcr-kcat = "khoros_cleanroom.kcat:main"
+kcr-kgeneric = "khoros_cleanroom.kgeneric:main"
+kcr-kgenwhatis = "khoros_cleanroom.kgenwhatis:main"
+kcr-kgenman = "khoros_cleanroom.kgenman:main"
+kcr-kfindobj = "khoros_cleanroom.kfindobj:main"
+kcr-kgrepobj = "khoros_cleanroom.kgrepobj:main"
+kcr-kdiffobj = "khoros_cleanroom.kdiffobj:main"
+kcr-kgentbindex = "khoros_cleanroom.kgentbindex:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

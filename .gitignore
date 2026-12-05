@@ -1,0 +1,8 @@
+# Track: public (clean-room, from manuals)
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
