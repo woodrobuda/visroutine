@@ -13,8 +13,78 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install '.[test]'
+      - run: python -m pip install '.[test,images]'
       - run: python -m pytest -q
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: clippy, rustfmt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system gdbm for the optional feature
+        run: sudo apt-get update && sudo apt-get install -y libgdbm-dev pkg-config
+      - name: Python reference
+        run: python -m pip install '.[test,images]'
+      - name: cargo fmt
+        working-directory: rust
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        working-directory: rust
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: clippy with the optional gdbm feature
+        working-directory: rust
+        run: cargo clippy -p visroutine --all-targets --features gdbm -- -D warnings
+      - name: clippy with the AI feature
+        working-directory: rust
+        run: cargo clippy -p visroutine-cli --all-targets --features ai -- -D warnings
+      - name: cargo test
+        working-directory: rust
+        run: cargo test --workspace
+      - name: gdbm feature tests
+        working-directory: rust
+        run: cargo test -p visroutine --features gdbm
+      - name: AI feature tests
+        working-directory: rust
+        run: cargo test -p visroutine-cli --features ai
+      - name: parity against Python goldens
+        working-directory: rust
+        run: cargo run -p parity --quiet
+      - name: goldens still match the Python package
+        run: python rust/scripts/gen_goldens.py --check
+      - name: Python tests still pass
+        run: python -m pytest -q
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit tools
+        run: |
+          cargo install cargo-audit --locked --version 0.23.0
+          cargo install cargo-deny --locked --version 0.22.3
+          python -m pip install pip-audit
+          python -m pip install '.[test]'
+      - name: cargo audit
+        working-directory: rust
+        run: cargo audit
+      - name: cargo deny
+        working-directory: rust
+        run: cargo deny check
+      - name: pip-audit
+        run: pip-audit . --skip-editable --progress-spinner off

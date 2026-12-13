@@ -1,0 +1,17 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
+# Track: public (clean-room, from manuals)
+
+[package]
+name = "parity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "Compare the Rust port to golden outputs generated from the Python reference"
+
+[dependencies]
+visroutine = { path = "../visroutine" }
+visroutine-cli = { path = "../visroutine-cli" }
+serde_json.workspace = true

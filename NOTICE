@@ -23,3 +23,13 @@ installed separately and are themselves open-source:
                        present on the system
   pytest (tests)       MIT
   setuptools (build)   MIT
+
+The Rust port under rust/ is the same Apache-2.0 work. Its crates are not
+bundled; Cargo fetches them. cargo deny allows the permissive set recorded
+in rust/deny.toml (Apache-2.0, MIT, BSD, ISC, Zlib, Unicode, MPL-2.0, and
+the other licenses listed there). Direct libraries include ndarray, the
+image crate (PNG and PNM, default feature), nom, regex, clap, serde, tokio,
+axum, and reqwest (rustls). GNU gdbm (GPL-3.0) is not a Cargo dependency
+and is not linked unless the optional gdbm feature is turned on. That
+feature is off by default. A build with it enabled is not Apache-only,
+matching the Python note above.

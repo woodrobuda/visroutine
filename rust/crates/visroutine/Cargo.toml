@@ -1,0 +1,30 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
+# Track: public (clean-room, from manuals)
+
+[package]
+name = "visroutine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "Clean-room Rust port of the visroutine utilities"
+build = "build.rs"
+
+[features]
+default = ["images"]
+images = ["dep:image"]
+gdbm = ["dep:libc"]
+
+[dependencies]
+ndarray.workspace = true
+regex.workspace = true
+nom.workspace = true
+toml.workspace = true
+glob.workspace = true
+image = { workspace = true, optional = true }
+libc = { workspace = true, optional = true }
+
+[build-dependencies]
+cc = "1"
