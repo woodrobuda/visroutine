@@ -26,16 +26,10 @@ fn main() {
     let doc: Value = serde_json::from_str(&fs::read_to_string(&golden_path).expect("goldens"))
         .expect("parse goldens");
     let recorded = doc["source_commit"].as_str().unwrap_or("").to_string();
-    let live = git_sha(&root);
     let mut rows = Vec::new();
-    if live == recorded && !recorded.is_empty() {
-        rows.push(("source_commit".into(), "match".into(), recorded.clone()));
-    } else {
-        rows.push((
-            "source_commit".into(),
-            "fail".into(),
-            format!("recorded {recorded} git {live}"),
-        ));
+    match python_sources_unchanged(&root, &recorded) {
+        Ok(note) => rows.push(("source_commit".into(), "match".into(), note)),
+        Err(note) => rows.push(("source_commit".into(), "fail".into(), note)),
     }
     let cases = doc["cases"].as_array().cloned().unwrap_or_default();
     for case in &cases {
@@ -53,7 +47,9 @@ fn main() {
     md.push_str("# Parity report\n\n");
     md.push_str("Python in `src/visroutine` is the reference. Golden outputs were generated from that package by `rust/scripts/gen_goldens.py`. ");
     md.push_str(&format!(
-        "The Python source commit is `{recorded}`. No git tag was created.\n\n"
+        "The Python source commit is `{recorded}`. No git tag was created. \
+         The `source_commit` row passes when `src/visroutine` is unchanged \
+         between that commit and HEAD, including on a pull-request merge ref.\n\n"
     ));
     md.push_str("Strings, exit codes, EPS/PostScript bodies, prototypes, man pages, and `.npy` bytes are exact. ");
     md.push_str("Floating values use an absolute tolerance of `1e-9`.\n\n");
@@ -655,17 +651,50 @@ fn b64decode(input: &str) -> Vec<u8> {
     out
 }
 
-fn git_sha(root: &Path) -> String {
+/// Paths the goldens are generated from. A later commit is fine when these
+/// are unchanged. HEAD itself is not required to equal the recorded SHA.
+const PYTHON_SOURCE_PATHS: &[&str] = &["src/visroutine"];
+
+fn python_sources_unchanged(root: &Path, recorded: &str) -> Result<String, String> {
+    if recorded.is_empty() {
+        return Err("recorded source commit is empty".into());
+    }
+    let mut args = vec!["diff", "--quiet", recorded, "HEAD", "--"];
+    args.extend(PYTHON_SOURCE_PATHS.iter().copied());
+    let out = Command::new("git")
+        .args(&args)
+        .current_dir(root)
+        .output()
+        .map_err(|e| format!("git diff failed to start: {e}"))?;
+    if out.status.success() {
+        return Ok(format!(
+            "Python sources unchanged since {recorded} ({})",
+            PYTHON_SOURCE_PATHS.join(", ")
+        ));
+    }
+    if out.status.code() == Some(1) {
+        let names = changed_python_paths(root, recorded);
+        return Err(format!("Python sources differ from {recorded}: {names}"));
+    }
+    let err = String::from_utf8_lossy(&out.stderr);
+    Err(format!(
+        "cannot compare {recorded} to HEAD (fetch full history): {err}"
+    ))
+}
+
+fn changed_python_paths(root: &Path, recorded: &str) -> String {
+    let mut args = vec!["diff", "--name-only", recorded, "HEAD", "--"];
+    args.extend(PYTHON_SOURCE_PATHS.iter().copied());
     Command::new("git")
-        .args(["log", "-1", "--format=%H", "--", "src/visroutine"])
+        .args(&args)
         .current_dir(root)
         .output()
         .ok()
         .filter(|o| o.status.success())
         .and_then(|o| String::from_utf8(o.stdout).ok())
-        .unwrap_or_default()
-        .trim()
-        .to_string()
+        .map(|s| s.split_whitespace().collect::<Vec<_>>().join(", "))
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| PYTHON_SOURCE_PATHS.join(", "))
 }
 
 fn repo_root() -> PathBuf {

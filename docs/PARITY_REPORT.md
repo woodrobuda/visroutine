@@ -4,13 +4,13 @@
 
 # Parity report
 
-Python in `src/visroutine` is the reference. Golden outputs were generated from that package by `rust/scripts/gen_goldens.py`. The Python source commit is `b09c5397c30887c3ccc990e74cd9972263e1fd33`. No git tag was created.
+Python in `src/visroutine` is the reference. Golden outputs were generated from that package by `rust/scripts/gen_goldens.py`. The Python source commit is `b09c5397c30887c3ccc990e74cd9972263e1fd33`. No git tag was created. The `source_commit` row passes when `src/visroutine` is unchanged between that commit and HEAD, including on a pull-request merge ref.
 
 Strings, exit codes, EPS/PostScript bodies, prototypes, man pages, and `.npy` bytes are exact. Floating values use an absolute tolerance of `1e-9`.
 
 | case | status | note |
 |---|---|---|
-| `source_commit` | match | b09c5397c30887c3ccc990e74cd9972263e1fd33 |
+| `source_commit` | match | Python sources unchanged since b09c5397c30887c3ccc990e74cd9972263e1fd33 (src/visroutine) |
 | `kmsquish.ave` | match | exact |
 | `kmsquish.rms` | match | exact |
 | `kmsquish.max` | match | exact |

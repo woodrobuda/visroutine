@@ -66,7 +66,7 @@ Switches, any of which disables the layer:
 
 ## Parity
 
-`rust/scripts/gen_goldens.py` imports the Python package and writes `rust/goldens/expected.json`. The file records `git log -1 --format=%H -- src/visroutine`. `cargo run -p parity --manifest-path rust/Cargo.toml` reruns those cases in Rust, writes `docs/PARITY_REPORT.md`, and exits 1 on a fail. `--check` on the generator fails if the committed goldens drift from the current Python.
+`rust/scripts/gen_goldens.py` imports the Python package and writes `rust/goldens/expected.json`. The file records `git log -1 --format=%H -- src/visroutine` at generation time. `cargo run -p parity --manifest-path rust/Cargo.toml` reruns those cases in Rust, writes `docs/PARITY_REPORT.md`, and exits 1 on a fail. The `source_commit` row runs `git diff --quiet <recorded> HEAD -- src/visroutine` and fails only when that tree differs. A pull-request head or merge ref may have a different SHA. `--check` on the generator fails if the committed goldens drift from the current Python. CI checks out with `fetch-depth: 0` so the recorded commit is present.
 
 Regenerate only when the Python reference changes, and put the new SHA in the report by rerunning the generator. Do not create a git tag for this.
 
