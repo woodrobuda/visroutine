@@ -33,6 +33,17 @@ vr-mkproto -s legacy.c
 
 Each tool is available as `visroutine <tool>` and as `vr-<tool>` (prefixed so it cannot shadow other programs).
 
+## Rust port
+
+The same tools are implemented in `rust/` (library, `visroutine` binary, parity harness, and an advisory AI layer that is off unless you enable it). Python remains the reference. See `docs/USER_MANUAL.md`, `docs/DEVELOPER_SPEC.md`, and `docs/PARITY_REPORT.md`. Build with Rust 1.100.1:
+
+```bash
+cargo test --manifest-path rust/Cargo.toml --workspace
+cargo run --manifest-path rust/Cargo.toml -p parity
+```
+
+The optional `gdbm` feature links the system GNU gdbm library and is off by default.
+
 ## Tests
 
 ```bash

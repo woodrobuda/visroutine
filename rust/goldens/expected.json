@@ -1,0 +1,757 @@
+{
+  "copyright": "Copyright 2026 Roy Woods",
+  "track": "Track: public (clean-room, from manuals)",
+  "source_commit": "b09c5397c30887c3ccc990e74cd9972263e1fd33",
+  "cases": [
+    {
+      "id": "kmsquish.ave",
+      "op": "kmsquish",
+      "rows": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          -4.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "method": "ave",
+      "absolute": false,
+      "expect": [
+        [
+          2.0
+        ],
+        [
+          -1.0
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "kmsquish.rms",
+      "op": "kmsquish",
+      "rows": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          -4.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "method": "rms",
+      "absolute": false,
+      "expect": [
+        [
+          2.23606797749979
+        ],
+        [
+          3.1622776601683795
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "kmsquish.max",
+      "op": "kmsquish",
+      "rows": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          -4.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "method": "max",
+      "absolute": false,
+      "expect": [
+        [
+          3.0
+        ],
+        [
+          2.0
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "kmsquish.max.abs",
+      "op": "kmsquish",
+      "rows": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          -4.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "method": "max",
+      "absolute": true,
+      "expect": [
+        [
+          3.0
+        ],
+        [
+          4.0
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "kmsquish.csv",
+      "op": "kmsquish_csv",
+      "rows": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          -4.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "method": "ave",
+      "absolute": false,
+      "expect": "2.000000000000000000e+00\n-1.000000000000000000e+00\n0.000000000000000000e+00\n"
+    },
+    {
+      "id": "kmsquish.median",
+      "op": "kmsquish_err",
+      "rows": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "method": "median",
+      "expect_error": "method must be one of"
+    },
+    {
+      "id": "kmsquish.npy",
+      "op": "npy_squish",
+      "input_hex": "934e554d5059010076007b276465736372273a20273c6638272c2027666f727472616e5f6f72646572273a2046616c73652c20277368617065273a2028312c2033292c207d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200a000000000000f03f00000000000000400000000000000840",
+      "method": "max",
+      "expect_hex": "934e554d5059010076007b276465736372273a20273c6638272c2027666f727472616e5f6f72646572273a2046616c73652c20277368617065273a2028312c2031292c207d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200a0000000000000840",
+      "expect": [
+        [
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "ipostscr.gray_eps",
+      "op": "ipostscr",
+      "dtype": "u8",
+      "shape": [
+        3,
+        4
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "width_in": 2.0,
+      "eps": true,
+      "invert": false,
+      "expect_bbox": [
+        0,
+        0,
+        144,
+        108
+      ],
+      "expect": "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: visroutine ipostscr\n%%Title: ipostscr output\n%%BoundingBox: 0 0 144 108\n%%Pages: 1\n%%EndComments\n%%Page: 1 1\ngsave\n0.000 0.000 translate\n144.000 108.000 scale\n/rowstr 4 string def\n4 3 8 [4 0 0 -3 0 3]\n{currentfile rowstr readhexstring pop}\nimage\n00010203\n04050607\n08090a0b\ngrestore\n%%Trailer\n%%EOF\n"
+    },
+    {
+      "id": "ipostscr.colour_page",
+      "op": "ipostscr",
+      "dtype": "f64",
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eps": false,
+      "invert": true,
+      "expect_bbox": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "expect": "%!PS-Adobe-3.0\n%%Creator: visroutine ipostscr\n%%Title: ipostscr output\n%%BoundingBox: 0 0 2 2\n%%Pages: 1\n%%EndComments\n%%Page: 1 1\ngsave\n0.000 0.000 translate\n2.000 2.000 scale\n/rowstr 6 string def\n2 2 8 [2 0 0 -2 0 2]\n{currentfile rowstr readhexstring pop}\nfalse 3 colorimage\n007fffffffff\nffffffffffff\ngrestore\nshowpage\n%%Trailer\n%%EOF\n"
+    },
+    {
+      "id": "ipostscr.offset",
+      "op": "ipostscr",
+      "dtype": "u8",
+      "shape": [
+        3,
+        4
+      ],
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "width_in": 1.5,
+      "height_in": 1.25,
+      "x_off_in": 0.5,
+      "y_off_in": 0.25,
+      "eps": true,
+      "invert": false,
+      "expect_bbox": [
+        36,
+        18,
+        144,
+        108
+      ],
+      "expect": "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: visroutine ipostscr\n%%Title: ipostscr output\n%%BoundingBox: 36 18 144 108\n%%Pages: 1\n%%EndComments\n%%Page: 1 1\ngsave\n36.000 18.000 translate\n108.000 90.000 scale\n/rowstr 4 string def\n4 3 8 [4 0 0 -3 0 3]\n{currentfile rowstr readhexstring pop}\nimage\n00010203\n04050607\n08090a0b\ngrestore\n%%Trailer\n%%EOF\n"
+    },
+    {
+      "id": "ipostscr.png",
+      "op": "ipostscr_png",
+      "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAAAAACRn/EaAAAAF0lEQVR4nGNkYGRkZGRhZGRkYWFkZAQAAK8AGBoBzgAAAAAASUVORK5CYII=",
+      "width_in": 2.0,
+      "expect": "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: visroutine ipostscr\n%%Title: ipostscr output\n%%BoundingBox: 0 0 144 108\n%%Pages: 1\n%%EndComments\n%%Page: 1 1\ngsave\n0.000 0.000 translate\n144.000 108.000 scale\n/rowstr 4 string def\n4 3 8 [4 0 0 -3 0 3]\n{currentfile rowstr readhexstring pop}\nimage\n00010203\n04050607\n08090a0b\ngrestore\n%%Trailer\n%%EOF\n"
+    },
+    {
+      "id": "mkproto.sample",
+      "op": "mkproto",
+      "src": "#include <x.h>\n/* int fake(int) { */\nstatic int helper(int a) { return a; }\nchar *dup_str(const char *s, size_t n)\n{ char *t = \"{\"; return 0; }\nint old(a, p, q)\nint a;\nchar *p, q[10];\n{ if (a) { return 1; } return 0; }\nvoid noargs() { }\nstruct pt { int x; };\nint table[3] = {1, 2, 3};\nextern int g(size_t);\nunsigned long count(unsigned int x, struct pt *v) { return x; }\n",
+      "static": false,
+      "expect": [
+        "char *dup_str(const char *s, size_t n);",
+        "int old(int a, char *p, char q[10]);",
+        "void noargs(void);",
+        "unsigned long count(unsigned int x, struct pt *v);"
+      ]
+    },
+    {
+      "id": "mkproto.static",
+      "op": "mkproto",
+      "src": "#include <x.h>\n/* int fake(int) { */\nstatic int helper(int a) { return a; }\nchar *dup_str(const char *s, size_t n)\n{ char *t = \"{\"; return 0; }\nint old(a, p, q)\nint a;\nchar *p, q[10];\n{ if (a) { return 1; } return 0; }\nvoid noargs() { }\nstruct pt { int x; };\nint table[3] = {1, 2, 3};\nextern int g(size_t);\nunsigned long count(unsigned int x, struct pt *v) { return x; }\n",
+      "static": true,
+      "expect": [
+        "static int helper(int a);",
+        "char *dup_str(const char *s, size_t n);",
+        "int old(int a, char *p, char q[10]);",
+        "void noargs(void);",
+        "unsigned long count(unsigned int x, struct pt *v);"
+      ]
+    },
+    {
+      "id": "mkproto.pointers",
+      "op": "mkproto",
+      "src": "\nint fp(void (*cb)(int, char *), int n) { return n; }\nint knr(a, b)\nint a, *b;\n{ return a; }\nstatic void hidden(void) { }\nint main(int argc, char **argv) { return 0; }\n",
+      "static": true,
+      "expect": [
+        "int fp(void (*cb)(int, char *), int n);",
+        "int knr(int a, int *b);",
+        "static void hidden(void);",
+        "int main(int argc, char * *argv);"
+      ]
+    },
+    {
+      "id": "kgdbm.dump",
+      "op": "kgdbm",
+      "records": [
+        [
+          "76616c75653a73697a653a",
+          "0000000400000001000000020000000800000009"
+        ],
+        [
+          "76616c75653a3a",
+          "0102"
+        ],
+        [
+          "3a646174653a",
+          "000000010000000100000003616263"
+        ],
+        [
+          "6a756e6b",
+          "73686f7274"
+        ]
+      ],
+      "little": false,
+      "max_bytes": 32,
+      "expect": ":date:\tattribute type=1 args=1 per_arg=3 bytes=3 data=616263\njunk\tother bytes=5 data=73686f7274\nvalue::\tsegment-data bytes=2 data=0102\nvalue:size:\tattribute type=4 args=1 per_arg=2 bytes=8 data=0000000800000009\n"
+    },
+    {
+      "id": "kgdbm.little",
+      "op": "kgdbm",
+      "records": [
+        [
+          "76616c75653a73697a653a",
+          "040000000100000002000000"
+        ]
+      ],
+      "little": true,
+      "max_bytes": 32,
+      "expect": "value:size:\tattribute type=4 args=1 per_arg=2 bytes=0 data=\n"
+    },
+    {
+      "id": "kautocolor.distinct",
+      "op": "kautocolor",
+      "dtype": "i64",
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        5,
+        7,
+        7,
+        9
+      ],
+      "method": "distinct",
+      "levels": 256,
+      "expect_index": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expect_cmap": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          74,
+          255
+        ],
+        [
+          149,
+          255,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "kautocolor.grey",
+      "op": "kautocolor",
+      "dtype": "f64",
+      "shape": [
+        5
+      ],
+      "values": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "method": "grey",
+      "levels": 5,
+      "expect_index": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_cmap": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          64,
+          64
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          191,
+          191,
+          191
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "expect_shape": [
+        5,
+        3
+      ],
+      "expect_hex": "934e554d5059010076007b276465736372273a20277c7531272c2027666f727472616e5f6f72646572273a2046616c73652c20277368617065273a2028352c2033292c207d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200a000000404040808080bfbfbfffffff"
+    },
+    {
+      "id": "kautocolor.rainbow",
+      "op": "kautocolor_map",
+      "n": 5,
+      "method": "rainbow",
+      "expect": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          223,
+          255,
+          0
+        ],
+        [
+          0,
+          255,
+          64
+        ],
+        [
+          0,
+          159,
+          255
+        ],
+        [
+          128,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "id": "kcat.order",
+      "op": "kcat_order",
+      "files": {
+        "frame10.viff": "10",
+        "frame2.viff": "2",
+        "frame1.viff": "1"
+      },
+      "reverse": false,
+      "expect_names": [
+        "frame1.viff",
+        "frame2.viff",
+        "frame10.viff"
+      ]
+    },
+    {
+      "id": "kcat.bounce",
+      "op": "kcat_steps",
+      "files": [
+        "a",
+        "b",
+        "c"
+      ],
+      "loops": 2,
+      "bounce": true,
+      "expect": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": "kgeneric.build",
+      "op": "kgeneric_build",
+      "template": "sort -o {o1} {i1}",
+      "values": {
+        "i1": "in file.txt",
+        "o1": "out.txt"
+      },
+      "expect": [
+        "sort",
+        "-o",
+        "out.txt",
+        "in file.txt"
+      ]
+    },
+    {
+      "id": "kgeneric.quotes",
+      "op": "kgeneric_build",
+      "template": "echo \"a b\" {i1}",
+      "values": {
+        "i1": "z"
+      },
+      "expect": [
+        "echo",
+        "a b",
+        "z"
+      ]
+    },
+    {
+      "id": "kgeneric.missing",
+      "op": "kgeneric_err",
+      "template": "cat {i1} {i2}",
+      "values": {
+        "i1": "x"
+      },
+      "expect_error": "unfilled placeholders"
+    },
+    {
+      "id": "kgenman.page",
+      "op": "kgenman",
+      "toml": "name = \"kthresh\"\nshort_description = \"threshold a data object\"\ndescription = \".dangerous leading dot\"\nauthor = \"Synthetic Author\"\nsee_also = [\"kblur\"]\n[[options]]\nflag = \"i\"\narg = \"infile\"\nrequired = true\nhelp = \"input\"\n[[options]]\nflag = \"t\"\narg = \"value\"\nhelp = \"threshold-value\"\n",
+      "date": "2026-12-04",
+      "expect": ".TH KTHRESH 1 \"2026-12-04\" \"\" \"Khoros clean-room\"\n.SH NAME\nkthresh \\- threshold a data object\n.SH SYNOPSIS\n\\fBkthresh\\fR \\fB\\-i\\fR \\fIinfile\\fR [\\fB\\-t\\fR \\fIvalue\\fR]\n.SH DESCRIPTION\n\\&.dangerous leading dot\n.SH OPTIONS\n.TP\n\\fB\\-i\\fR \\fIinfile\\fR\ninput\n.TP\n\\fB\\-t\\fR \\fIvalue\\fR\nthreshold\\-value\n.SH AUTHOR\nSynthetic Author\n.SH SEE ALSO\nkblur(1)\n"
+    },
+    {
+      "id": "kgenwhatis.scan",
+      "op": "kgenwhatis",
+      "files": {
+        "man1/kthresh.1": ".TH KTHRESH 1 \"2026-12-04\" \"\" \"Khoros clean-room\"\n.SH NAME\nkthresh \\- threshold a data object\n.SH SYNOPSIS\n\\fBkthresh\\fR \\fB\\-i\\fR \\fIinfile\\fR [\\fB\\-t\\fR \\fIvalue\\fR]\n.SH DESCRIPTION\n\\&.dangerous leading dot\n.SH OPTIONS\n.TP\n\\fB\\-i\\fR \\fIinfile\\fR\ninput\n.TP\n\\fB\\-t\\fR \\fIvalue\\fR\nthreshold\\-value\n.SH AUTHOR\nSynthetic Author\n.SH SEE ALSO\nkblur(1)\n",
+        "man1/kblur.1": ".TH KBLUR 1\n.SH NAME\nkblur, ksmooth \\- blur data\n.SH SYNOPSIS\nkblur\n",
+        "man1/notes.txt": "ignored"
+      },
+      "expect": [
+        "kblur (1)            - blur data",
+        "ksmooth (1)          - blur data",
+        "kthresh (1)          - threshold a data object"
+      ]
+    },
+    {
+      "id": "kfindobj.names",
+      "op": "kfind",
+      "files": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "int main(void) { return THRESH; }\n",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "-F 4.2\n",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "int main(void) { return 0; }\n",
+        "mytb/objects/library/kutil/src/util.c": "/* THRESH helper */\n",
+        "mytb/objects/library/kutil/bin.dat": "AP/+"
+      },
+      "kinds": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "text",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "text",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "text",
+        "mytb/objects/library/kutil/src/util.c": "text",
+        "mytb/objects/library/kutil/bin.dat": "b64"
+      },
+      "name": "k*",
+      "type": "kroutine",
+      "expect_names": [
+        "kblur",
+        "kthresh"
+      ],
+      "expect_code": 0
+    },
+    {
+      "id": "kfindobj.miss",
+      "op": "kfind",
+      "files": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "int main(void) { return THRESH; }\n",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "-F 4.2\n",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "int main(void) { return 0; }\n",
+        "mytb/objects/library/kutil/src/util.c": "/* THRESH helper */\n",
+        "mytb/objects/library/kutil/bin.dat": "AP/+"
+      },
+      "kinds": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "text",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "text",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "text",
+        "mytb/objects/library/kutil/src/util.c": "text",
+        "mytb/objects/library/kutil/bin.dat": "b64"
+      },
+      "name": "nope",
+      "type": null,
+      "expect_names": [],
+      "expect_code": 1
+    },
+    {
+      "id": "kgentbindex.lines",
+      "op": "kindex",
+      "files": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "int main(void) { return THRESH; }\n",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "-F 4.2\n",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "int main(void) { return 0; }\n",
+        "mytb/objects/library/kutil/src/util.c": "/* THRESH helper */\n",
+        "mytb/objects/library/kutil/bin.dat": "AP/+"
+      },
+      "kinds": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "text",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "text",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "text",
+        "mytb/objects/library/kutil/src/util.c": "text",
+        "mytb/objects/library/kutil/bin.dat": "b64"
+      },
+      "expect": [
+        "# type\tname\trelative-path",
+        "kroutine\tkblur\tobjects/kroutine/kblur",
+        "kroutine\tkthresh\tobjects/kroutine/kthresh",
+        "library\tkutil\tobjects/library/kutil"
+      ]
+    },
+    {
+      "id": "kgrepobj.thresh",
+      "op": "kgrep",
+      "files": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "int main(void) { return THRESH; }\n",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "-F 4.2\n",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "int main(void) { return 0; }\n",
+        "mytb/objects/library/kutil/src/util.c": "/* THRESH helper */\n",
+        "mytb/objects/library/kutil/bin.dat": "AP/+"
+      },
+      "kinds": {
+        "mytb/objects/kroutine/kthresh/src/kthresh.c": "text",
+        "mytb/objects/kroutine/kthresh/uis/kthresh.pane": "text",
+        "mytb/objects/kroutine/kblur/src/kblur.c": "text",
+        "mytb/objects/library/kutil/src/util.c": "text",
+        "mytb/objects/library/kutil/bin.dat": "b64"
+      },
+      "pattern": "thresh",
+      "ignore_case": true,
+      "subdir": "src",
+      "expect_contains": [
+        "mytb/kthresh/src/kthresh.c:1:",
+        "mytb/kutil/src/util.c:1:"
+      ],
+      "expect_absent": [
+        "bin.dat"
+      ],
+      "expect_code": 0
+    },
+    {
+      "id": "kdiffobj.sample",
+      "op": "kdiff",
+      "a": {
+        "src/x.c": "one\n",
+        "only.txt": "a",
+        "same": "s"
+      },
+      "b": {
+        "src/x.c": "two\n",
+        "same": "s"
+      },
+      "show_diff": true,
+      "expect_only_a": [
+        "only.txt"
+      ],
+      "expect_only_b": [],
+      "expect_changed": [
+        "src/x.c"
+      ],
+      "expect_same": [
+        "same"
+      ],
+      "expect_code": 1,
+      "expect_diff": "--- a/src/x.c\n+++ b/src/x.c\n@@ -1 +1 @@\n-one\n+two\n"
+    },
+    {
+      "id": "kdiffobj.identical",
+      "op": "kdiff",
+      "a": {
+        "src/x.c": "two\n",
+        "same": "s"
+      },
+      "b": {
+        "src/x.c": "two\n",
+        "same": "s"
+      },
+      "show_diff": false,
+      "expect_only_a": [],
+      "expect_only_b": [],
+      "expect_changed": [],
+      "expect_same": [
+        "same",
+        "src/x.c"
+      ],
+      "expect_code": 0,
+      "expect_diff": ""
+    },
+    {
+      "id": "cli.empty",
+      "op": "cli",
+      "argv0": "visroutine",
+      "args": [],
+      "expect_code": 2,
+      "expect_stdout": "usage: visroutine <tool> [args]\ntools: kmsquish, ipostscr, mkproto, kgdbm_dump, kautocolor, kcat, kgeneric, kgenwhatis, kgenman, kfindobj, kgrepobj, kdiffobj, kgentbindex\n"
+    },
+    {
+      "id": "cli.help",
+      "op": "cli",
+      "argv0": "visroutine",
+      "args": [
+        "--help"
+      ],
+      "expect_code": 0,
+      "expect_stdout": "usage: visroutine <tool> [args]\ntools: kmsquish, ipostscr, mkproto, kgdbm_dump, kautocolor, kcat, kgeneric, kgenwhatis, kgenman, kfindobj, kgrepobj, kdiffobj, kgentbindex\n"
+    }
+  ]
+}

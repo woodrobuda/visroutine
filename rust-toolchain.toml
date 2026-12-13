@@ -1,0 +1,6 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
+# Track: public (clean-room, from manuals)
+
+[toolchain]
+channel = "1.100.1"

@@ -1,0 +1,9 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
+# Track: public (clean-room, from manuals)
+#
+# cargo-audit configuration. Do not ignore a vulnerability that has a fix.
+# The default visroutine graph does not link GNU gdbm.
+
+[advisories]
+ignore = []

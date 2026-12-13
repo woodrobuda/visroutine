@@ -1,0 +1,26 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
+# Track: public (clean-room, from manuals)
+
+[package]
+name = "visroutine-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "visroutine command-line interface"
+
+[features]
+default = []
+ai = ["dep:visroutine-ai"]
+gdbm = ["visroutine/gdbm"]
+
+[dependencies]
+visroutine = { path = "../visroutine" }
+clap.workspace = true
+visroutine-ai = { path = "../visroutine-ai", optional = true }
+
+[[bin]]
+name = "visroutine"
+path = "src/main.rs"
